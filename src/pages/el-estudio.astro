@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Team from '../components/Team.astro';
 import { estudio, claves } from '../data/sitio.js';
-import { proyectos } from '../data/proyectos.js';
-const img = proyectos.find((p) => p.slug === 'viviendas-benahavis').fotos[1];
+// Imagen genérica de cabecera (generada con IA; original en
+// IMAGENES PROYECTOS MEJORADAS/_web/estudio-cabecera.jpg).
+const img = { src: '/img/estudio/cabecera.webp', w: 1920, h: 823 };
 ---
 <Base titulo="El estudio" activo="Estudio" descripcion="ALTE es un estudio de arquitectura y consultoría técnica de Málaga con más de treinta años de experiencia: arquitectura, estructuras, periciales, gestión de inmuebles y topografía.">
   <section class="wrap phead">
@@ -17,7 +18,7 @@ const img = proyectos.find((p) => p.slug === 'viviendas-benahavis').fotos[1];
 
   <div class="wrap">
     <div class="fig hero__fig">
-      <img src={img.src} width={img.w} height={img.h} alt="12 viviendas en Benahavís" fetchpriority="high" />
+      <img src={img.src} width={img.w} height={img.h} alt="Plano de estructura con detalles de armado, calculadora y metro" fetchpriority="high" />
     </div>
   </div>
 
