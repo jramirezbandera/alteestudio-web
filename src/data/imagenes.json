@@ -47,8 +47,8 @@
   {
    "src": "/img/vivienda-puertosol/01.webp",
    "mini": "/img/vivienda-puertosol/01-m.webp",
-   "w": 1175,
-   "h": 789
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-puertosol/02.webp",
@@ -86,25 +86,25 @@
    "src": "/img/vivienda-baviera-golf/01.webp",
    "mini": "/img/vivienda-baviera-golf/01-m.webp",
    "w": 1920,
-   "h": 1434
+   "h": 815
   },
   {
    "src": "/img/vivienda-baviera-golf/02.webp",
    "mini": "/img/vivienda-baviera-golf/02-m.webp",
    "w": 1920,
-   "h": 815
+   "h": 1434
   },
   {
    "src": "/img/vivienda-baviera-golf/03.webp",
    "mini": "/img/vivienda-baviera-golf/03-m.webp",
-   "w": 1434,
-   "h": 1920
+   "w": 1920,
+   "h": 815
   },
   {
    "src": "/img/vivienda-baviera-golf/04.webp",
    "mini": "/img/vivienda-baviera-golf/04-m.webp",
-   "w": 1920,
-   "h": 815
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/vivienda-baviera-golf/05.webp",
@@ -156,13 +156,31 @@
    "src": "/img/viviendas-mora-y-cabrera/01.webp",
    "mini": "/img/viviendas-mora-y-cabrera/01-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/viviendas-mora-y-cabrera/02.webp",
    "mini": "/img/viviendas-mora-y-cabrera/02-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1288
+  },
+  {
+   "src": "/img/viviendas-mora-y-cabrera/03.webp",
+   "mini": "/img/viviendas-mora-y-cabrera/03-m.webp",
+   "w": 1920,
+   "h": 1288
+  },
+  {
+   "src": "/img/viviendas-mora-y-cabrera/04.webp",
+   "mini": "/img/viviendas-mora-y-cabrera/04-m.webp",
+   "w": 1547,
+   "h": 1920
+  },
+  {
+   "src": "/img/viviendas-mora-y-cabrera/05.webp",
+   "mini": "/img/viviendas-mora-y-cabrera/05-m.webp",
+   "w": 1920,
+   "h": 1434
   }
  ],
  "apartamentos-turisticos-c36": [
@@ -181,12 +199,30 @@
   {
    "src": "/img/apartamentos-turisticos-c36/03.webp",
    "mini": "/img/apartamentos-turisticos-c36/03-m.webp",
-   "w": 1765,
-   "h": 731
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/apartamentos-turisticos-c36/04.webp",
    "mini": "/img/apartamentos-turisticos-c36/04-m.webp",
+   "w": 1434,
+   "h": 1920
+  },
+  {
+   "src": "/img/apartamentos-turisticos-c36/05.webp",
+   "mini": "/img/apartamentos-turisticos-c36/05-m.webp",
+   "w": 1072,
+   "h": 1920
+  },
+  {
+   "src": "/img/apartamentos-turisticos-c36/06.webp",
+   "mini": "/img/apartamentos-turisticos-c36/06-m.webp",
+   "w": 1765,
+   "h": 731
+  },
+  {
+   "src": "/img/apartamentos-turisticos-c36/07.webp",
+   "mini": "/img/apartamentos-turisticos-c36/07-m.webp",
    "w": 1767,
    "h": 732
   }

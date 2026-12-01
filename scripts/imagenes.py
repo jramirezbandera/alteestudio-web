@@ -36,11 +36,12 @@ PROYECTOS = {
     },
     'vivienda-puertosol': {
         'carpeta': 'Vivienda en Puertosol',
-        'orden': ['render-puerto-de-la-torre.jpg'],
+        'orden': ['obra-patio-fachada.jpg'],
+        'excluir': ['render-puerto-de-la-torre.jpg'],
     },
     'vivienda-baviera-golf': {
         'carpeta': 'Vivienda adosada en Baviera Golf',
-        'orden': ['2025-08-20 16.48.01.jpg', '2025-08-24 10.13.37.jpg', '2025-08-20 16.47.47.jpg'],
+        'orden': ['2025-08-20 16.45.21.jpg', '2025-08-20 16.48.01.jpg', '2025-08-24 10.13.37.jpg', '2025-08-20 16.47.47.jpg'],
     },
     'vivienda-torre-del-mar': {
         'carpeta': 'Vivienda en torre del mar',
@@ -48,11 +49,11 @@ PROYECTOS = {
     },
     'viviendas-mora-y-cabrera': {
         'carpeta': '9 viviendas en calle Mora y cabrera',
-        'orden': ['Dia bueno.jpg', 'Noche bueno.jpg'],
+        'orden': ['Dia bueno.jpg', 'vista-calle-lateral.jpg', 'vista-terraza-esquina.jpg', 'detalle-esquina.jpg', 'Noche bueno.jpg'],
     },
     'apartamentos-turisticos-c36': {
         'carpeta': 'Apartamentos turisticos C36',
-        'orden': ['Captura de pantalla 2026-09-03 101203.png', 'IMG-20241202-WA0004.jpg', 'Captura de pantalla 2026-09-03 101125.png', 'Captura de pantalla 2026-09-03 101051.png'],
+        'orden': ['Captura de pantalla 2026-09-03 101203.png', 'IMG-20241202-WA0004.jpg', 'c36-estudio.jpg', 'c36-dormitorio.jpg', 'c36-patio.jpg', 'Captura de pantalla 2026-09-03 101125.png', 'Captura de pantalla 2026-09-03 101051.png'],
         'excluir': ['Captura de pantalla 2026-09-03 101244.png'],
     },
     'vivienda-velez-malaga': {
@@ -114,7 +115,12 @@ def main():
         if not os.path.isdir(carpeta):
             print('FALTA la carpeta', cfg['carpeta'])
             continue
-        todas = sorted(f for f in os.listdir(carpeta) if f.lower().endswith(EXT))
+        todas = set(f for f in os.listdir(carpeta) if f.lower().endswith(EXT))
+        # Imágenes que solo existen en MEJORADAS (vistas nuevas generadas con IA).
+        extra = os.path.join(MEJORADAS, cfg['carpeta'])
+        if os.path.isdir(extra):
+            todas |= set(f for f in os.listdir(extra) if f.lower().endswith(EXT))
+        todas = sorted(todas)
         orden = [f for f in cfg.get('orden', []) if f in todas]
         for f in cfg.get('orden', []):
             if f not in todas:
@@ -135,6 +141,11 @@ def main():
             w, h = guardar(im, os.path.join(dest, n + '.webp'), GRANDE, 80)
             guardar(im, os.path.join(dest, n + '-m.webp'), MINI, 74)
             fotos.append({'src': f'/img/{slug}/{n}.webp', 'mini': f'/img/{slug}/{n}-m.webp', 'w': w, 'h': h})
+        # Borra WebP sobrantes de una versión anterior con más fotos.
+        validos = {f'{i:02d}{s}.webp' for i in range(1, len(fotos) + 1) for s in ('', '-m')}
+        for f in os.listdir(dest):
+            if f.endswith('.webp') and f not in validos:
+                os.remove(os.path.join(dest, f))
         salida[slug] = fotos
         print(f'{slug}: {len(fotos)} fotos ({mejoradas} mejoradas)')
 

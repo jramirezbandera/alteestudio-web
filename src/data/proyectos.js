@@ -235,7 +235,7 @@ const lista = [
   },
   {
     slug: 'mercado-ciudad-jardin',
-    titulo: 'Mercado de Ciudad Jardín',
+    titulo: 'Adecuación de puestos en el Mercado de Ciudad Jardín',
     lugar: 'Ciudad Jardín, Málaga',
     anio: 2016,
     tipo: 'Equipamiento',
@@ -244,9 +244,9 @@ const lista = [
     resumen:
       'Adecuación de puestos en el mercado municipal de Ciudad Jardín, con frentes y mostradores de acero inoxidable.',
     texto: [
-      'Intervención en el interior del mercado municipal para renovar los puestos de venta, con frentes, cierres y mostradores de acero inoxidable adaptados a la normativa sanitaria.',
+      'El encargo se limitó a los puestos interiores del mercado municipal: se adecuaron los puestos de venta con frentes, cierres y mostradores de acero inoxidable adaptados a la normativa sanitaria. El edificio del mercado no formó parte de la intervención.',
     ],
-    revisar: 'Alcance del encargo y descripción.',
+    revisar: 'Descripción.',
   },
 ];
 
