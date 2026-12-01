@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Card from '../components/Card.astro';
 import Team from '../components/Team.astro';
-import { estudio, claves, servicios, equipo } from '../data/sitio.js';
+import { estudio, claves, servicios } from '../data/sitio.js';
 import { proyectos } from '../data/proyectos.js';
 
 const hero = proyectos.find((p) => p.slug === 'vivienda-torre-del-mar');
@@ -14,7 +14,7 @@ const sel = proyectos.slice(0, 4);
     <div class="hero__grid">
       <div>
         <Label n={`Desde ${estudio.fundado}`}>Memoria del estudio</Label>
-        <h1 class="h-hero">Resolvemos<br /><em class="moss">inmuebles</em><br />complicados.</h1>
+        <h1 class="h-hero">Arquitectura,<br /><em class="moss">estructura</em><br />y gestión.</h1>
       </div>
       <div class="hero__side">
         <p class="lead">{estudio.descripcion}</p>
@@ -25,9 +25,9 @@ const sel = proyectos.slice(0, 4);
       </div>
     </div>
     <dl class="facts">
-      <div><dt>Localización</dt><dd>Málaga · 36°43′ N</dd></div>
+      <div><dt>Oficinas</dt><dd>Málaga · Vélez-Málaga</dd></div>
       <div><dt>Fundado</dt><dd>{estudio.fundado}</dd></div>
-      <div><dt>Equipo</dt><dd>{equipo.length} técnicos</dd></div>
+      <div><dt>Ámbito</dt><dd>Obra nueva y existente</dd></div>
       <div><dt>Disciplinas</dt><dd>{servicios.length} especialidades</dd></div>
     </dl>
   </section>
@@ -41,10 +41,10 @@ const sel = proyectos.slice(0, 4);
 
   <section class="sec" id="estudio">
     <div class="wrap split">
-      <Label n="§ 01">Posicionamiento</Label>
+      <Label n="§ 01">Enfoque</Label>
       <div>
         <h2 class="h-claim rev">
-          No somos un estudio que <em class="moss">hace casas bonitas</em>. Somos el equipo al que se llama cuando un inmueble tiene un problema técnico, jurídico o documental que otros no quieren tocar.
+          Proyectamos y construimos <em class="moss">viviendas y edificios</em>. Y lo hacemos con un equipo que también domina la estructura, la normativa y los papeles: lo técnico, lo jurídico y lo documental, en una sola mesa.
         </h2>
         <div class="claves">
           {claves.map((c) => (
@@ -96,7 +96,7 @@ const sel = proyectos.slice(0, 4);
     <div class="wrap">
       <div class="split">
         <Label n="§ 04">Equipo técnico</Label>
-        <h2 class="h-2">Tres técnicos. Más de treinta años de oficio compartido.</h2>
+        <h2 class="h-2">Más de treinta años de oficio compartido.</h2>
       </div>
       <Team />
     </div>

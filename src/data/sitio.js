@@ -4,9 +4,9 @@
 export const estudio = {
   nombre: 'ALTE Estudio',
   fundado: 1992,
-  lema: 'Estudio de arquitectura y consultoría técnica especializado en resolver inmuebles complicados.',
+  lema: 'Estudio de arquitectura y consultoría técnica en Málaga: proyecto, estructura, periciales y gestión de inmuebles en un mismo equipo.',
   descripcion:
-    'ALTE es un estudio híbrido de Málaga que reúne arquitectura, cálculo de estructuras, peritaje técnico y gestión de inmuebles bajo un único equipo. Más de treinta años redactando documentación que aguanta tanto en obra como en sala.',
+    'ALTE es un estudio de Málaga que proyecta y dirige obra nueva, reformas y rehabilitaciones, y que reúne en un mismo equipo el cálculo de estructuras, el peritaje y la gestión de inmuebles. Más de treinta años de oficio, del primer croquis a la escritura.',
   direccion: ['C/ Cuarteles 47, 1.º A', '29002 Málaga'],
   oficinas: 'Málaga y Vélez-Málaga',
   telefono: '+34 629 805 087',
@@ -30,16 +30,16 @@ export const menu = [
 
 export const claves = [
   {
-    t: 'Patologías y refuerzo',
-    d: 'Diagnóstico estructural, recalce, refuerzo de forjados y resolución de fisuración con criterio pericial.',
+    t: 'Proyecto y obra',
+    d: 'Vivienda unifamiliar y colectiva, locales y equipamientos, del anteproyecto a la dirección de obra y la entrega.',
   },
   {
-    t: 'Legalizaciones',
-    d: 'Expedientes de antigüedad, asimilados a fuera de ordenación, regularización catastral y licencias.',
+    t: 'Estructura y obra existente',
+    d: 'Cálculo propio, diagnóstico de patologías, refuerzos y rehabilitación, sin depender de terceros.',
   },
   {
-    t: 'Documentación pericial',
-    d: 'Informes técnicos defendibles ante juzgado, mediación y compañías aseguradoras.',
+    t: 'Legalización y pericial',
+    d: 'Licencias, catastro y registro, legalizaciones e informes periciales defendibles ante juzgado y aseguradoras.',
   },
 ];
 
