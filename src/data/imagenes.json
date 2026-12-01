@@ -4,43 +4,43 @@
    "src": "/img/viviendas-benahavis/01.webp",
    "mini": "/img/viviendas-benahavis/01-m.webp",
    "w": 1920,
-   "h": 1080
+   "h": 1072
   },
   {
    "src": "/img/viviendas-benahavis/02.webp",
    "mini": "/img/viviendas-benahavis/02-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/viviendas-benahavis/03.webp",
    "mini": "/img/viviendas-benahavis/03-m.webp",
    "w": 1920,
-   "h": 1080
+   "h": 1072
   },
   {
    "src": "/img/viviendas-benahavis/04.webp",
    "mini": "/img/viviendas-benahavis/04-m.webp",
    "w": 1920,
-   "h": 1080
+   "h": 1072
   },
   {
    "src": "/img/viviendas-benahavis/05.webp",
    "mini": "/img/viviendas-benahavis/05-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/viviendas-benahavis/06.webp",
    "mini": "/img/viviendas-benahavis/06-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/viviendas-benahavis/07.webp",
    "mini": "/img/viviendas-benahavis/07-m.webp",
    "w": 1920,
-   "h": 1080
+   "h": 1072
   }
  ],
  "vivienda-puertosol": [
@@ -53,32 +53,32 @@
   {
    "src": "/img/vivienda-puertosol/02.webp",
    "mini": "/img/vivienda-puertosol/02-m.webp",
-   "w": 1200,
-   "h": 1600
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/vivienda-puertosol/03.webp",
    "mini": "/img/vivienda-puertosol/03-m.webp",
-   "w": 1200,
-   "h": 1600
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/vivienda-puertosol/04.webp",
    "mini": "/img/vivienda-puertosol/04-m.webp",
-   "w": 1200,
-   "h": 1600
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/vivienda-puertosol/05.webp",
    "mini": "/img/vivienda-puertosol/05-m.webp",
-   "w": 1200,
-   "h": 1600
+   "w": 1434,
+   "h": 1920
   },
   {
    "src": "/img/vivienda-puertosol/06.webp",
    "mini": "/img/vivienda-puertosol/06-m.webp",
-   "w": 1200,
-   "h": 1600
+   "w": 1434,
+   "h": 1920
   }
  ],
  "vivienda-baviera-golf": [
@@ -86,37 +86,37 @@
    "src": "/img/vivienda-baviera-golf/01.webp",
    "mini": "/img/vivienda-baviera-golf/01-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-baviera-golf/02.webp",
    "mini": "/img/vivienda-baviera-golf/02-m.webp",
    "w": 1920,
-   "h": 864
+   "h": 815
   },
   {
    "src": "/img/vivienda-baviera-golf/03.webp",
    "mini": "/img/vivienda-baviera-golf/03-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/vivienda-baviera-golf/04.webp",
    "mini": "/img/vivienda-baviera-golf/04-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-baviera-golf/05.webp",
    "mini": "/img/vivienda-baviera-golf/05-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-baviera-golf/06.webp",
    "mini": "/img/vivienda-baviera-golf/06-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   }
  ],
  "vivienda-torre-del-mar": [
@@ -124,30 +124,30 @@
    "src": "/img/vivienda-torre-del-mar/01.webp",
    "mini": "/img/vivienda-torre-del-mar/01-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-torre-del-mar/02.webp",
    "mini": "/img/vivienda-torre-del-mar/02-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-torre-del-mar/03.webp",
    "mini": "/img/vivienda-torre-del-mar/03-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-torre-del-mar/04.webp",
    "mini": "/img/vivienda-torre-del-mar/04-m.webp",
    "w": 1920,
-   "h": 863
+   "h": 815
   },
   {
    "src": "/img/vivienda-torre-del-mar/05.webp",
    "mini": "/img/vivienda-torre-del-mar/05-m.webp",
-   "w": 862,
+   "w": 1072,
    "h": 1920
   }
  ],
@@ -175,7 +175,7 @@
   {
    "src": "/img/apartamentos-turisticos-c36/02.webp",
    "mini": "/img/apartamentos-turisticos-c36/02-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
@@ -196,143 +196,143 @@
    "src": "/img/vivienda-velez-malaga/01.webp",
    "mini": "/img/vivienda-velez-malaga/01-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/02.webp",
    "mini": "/img/vivienda-velez-malaga/02-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/03.webp",
    "mini": "/img/vivienda-velez-malaga/03-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/04.webp",
    "mini": "/img/vivienda-velez-malaga/04-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/05.webp",
    "mini": "/img/vivienda-velez-malaga/05-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/vivienda-velez-malaga/06.webp",
    "mini": "/img/vivienda-velez-malaga/06-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/vivienda-velez-malaga/07.webp",
    "mini": "/img/vivienda-velez-malaga/07-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/08.webp",
    "mini": "/img/vivienda-velez-malaga/08-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/09.webp",
    "mini": "/img/vivienda-velez-malaga/09-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-velez-malaga/10.webp",
    "mini": "/img/vivienda-velez-malaga/10-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   }
  ],
  "reforma-rincon-de-la-victoria": [
   {
    "src": "/img/reforma-rincon-de-la-victoria/01.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/01-m.webp",
-   "w": 1200,
-   "h": 758
+   "w": 1920,
+   "h": 1288
   },
   {
    "src": "/img/reforma-rincon-de-la-victoria/02.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/02-m.webp",
-   "w": 1200,
-   "h": 758
+   "w": 1920,
+   "h": 1288
   },
   {
    "src": "/img/reforma-rincon-de-la-victoria/03.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/03-m.webp",
-   "w": 1900,
-   "h": 1425
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/reforma-rincon-de-la-victoria/04.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/04-m.webp",
-   "w": 1200,
-   "h": 900
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/reforma-rincon-de-la-victoria/05.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/05-m.webp",
-   "w": 1200,
-   "h": 758
+   "w": 1920,
+   "h": 1288
   },
   {
    "src": "/img/reforma-rincon-de-la-victoria/06.webp",
    "mini": "/img/reforma-rincon-de-la-victoria/06-m.webp",
-   "w": 1200,
-   "h": 900
+   "w": 1920,
+   "h": 1434
   }
  ],
  "vivienda-monteazul": [
   {
    "src": "/img/vivienda-monteazul/01.webp",
    "mini": "/img/vivienda-monteazul/01-m.webp",
-   "w": 1540,
-   "h": 750
+   "w": 1920,
+   "h": 815
   },
   {
    "src": "/img/vivienda-monteazul/02.webp",
    "mini": "/img/vivienda-monteazul/02-m.webp",
    "w": 1920,
-   "h": 1080
+   "h": 1072
   },
   {
    "src": "/img/vivienda-monteazul/03.webp",
    "mini": "/img/vivienda-monteazul/03-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-monteazul/04.webp",
    "mini": "/img/vivienda-monteazul/04-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/vivienda-monteazul/05.webp",
    "mini": "/img/vivienda-monteazul/05-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/vivienda-monteazul/06.webp",
    "mini": "/img/vivienda-monteazul/06-m.webp",
-   "w": 1200,
-   "h": 900
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/vivienda-monteazul/07.webp",
    "mini": "/img/vivienda-monteazul/07-m.webp",
-   "w": 1200,
-   "h": 675
+   "w": 1920,
+   "h": 1072
   }
  ],
  "ampliacion-caleta-de-velez": [
@@ -340,37 +340,37 @@
    "src": "/img/ampliacion-caleta-de-velez/01.webp",
    "mini": "/img/ampliacion-caleta-de-velez/01-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/ampliacion-caleta-de-velez/02.webp",
    "mini": "/img/ampliacion-caleta-de-velez/02-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/ampliacion-caleta-de-velez/03.webp",
    "mini": "/img/ampliacion-caleta-de-velez/03-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/ampliacion-caleta-de-velez/04.webp",
    "mini": "/img/ampliacion-caleta-de-velez/04-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/ampliacion-caleta-de-velez/05.webp",
    "mini": "/img/ampliacion-caleta-de-velez/05-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   },
   {
    "src": "/img/ampliacion-caleta-de-velez/06.webp",
    "mini": "/img/ampliacion-caleta-de-velez/06-m.webp",
    "w": 1920,
-   "h": 1440
+   "h": 1434
   }
  ],
  "restaurante-pedregalejo": [
@@ -385,77 +385,77 @@
   {
    "src": "/img/restaurante-primera-linea/01.webp",
    "mini": "/img/restaurante-primera-linea/01-m.webp",
-   "w": 1024,
-   "h": 768
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/restaurante-primera-linea/02.webp",
    "mini": "/img/restaurante-primera-linea/02-m.webp",
-   "w": 1024,
-   "h": 768
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/restaurante-primera-linea/03.webp",
    "mini": "/img/restaurante-primera-linea/03-m.webp",
-   "w": 1024,
-   "h": 768
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/restaurante-primera-linea/04.webp",
    "mini": "/img/restaurante-primera-linea/04-m.webp",
-   "w": 1024,
-   "h": 768
+   "w": 1920,
+   "h": 1434
   }
  ],
  "academia-kids-and-us": [
   {
    "src": "/img/academia-kids-and-us/01.webp",
    "mini": "/img/academia-kids-and-us/01-m.webp",
-   "w": 1540,
-   "h": 750
+   "w": 1920,
+   "h": 815
   },
   {
    "src": "/img/academia-kids-and-us/02.webp",
    "mini": "/img/academia-kids-and-us/02-m.webp",
-   "w": 1900,
-   "h": 1425
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/academia-kids-and-us/03.webp",
    "mini": "/img/academia-kids-and-us/03-m.webp",
-   "w": 1900,
-   "h": 1425
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/academia-kids-and-us/04.webp",
    "mini": "/img/academia-kids-and-us/04-m.webp",
-   "w": 1900,
-   "h": 1425
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/academia-kids-and-us/05.webp",
    "mini": "/img/academia-kids-and-us/05-m.webp",
-   "w": 1900,
-   "h": 1425
+   "w": 1920,
+   "h": 1434
   }
  ],
  "modulos-cuevas-de-nerja": [
   {
    "src": "/img/modulos-cuevas-de-nerja/01.webp",
    "mini": "/img/modulos-cuevas-de-nerja/01-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   },
   {
    "src": "/img/modulos-cuevas-de-nerja/02.webp",
    "mini": "/img/modulos-cuevas-de-nerja/02-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   },
   {
    "src": "/img/modulos-cuevas-de-nerja/03.webp",
    "mini": "/img/modulos-cuevas-de-nerja/03-m.webp",
-   "w": 1440,
+   "w": 1434,
    "h": 1920
   }
  ],
@@ -464,25 +464,25 @@
    "src": "/img/mercado-ciudad-jardin/01.webp",
    "mini": "/img/mercado-ciudad-jardin/01-m.webp",
    "w": 1920,
-   "h": 1272
+   "h": 1288
   },
   {
    "src": "/img/mercado-ciudad-jardin/02.webp",
    "mini": "/img/mercado-ciudad-jardin/02-m.webp",
    "w": 1920,
-   "h": 1272
+   "h": 1288
   },
   {
    "src": "/img/mercado-ciudad-jardin/03.webp",
    "mini": "/img/mercado-ciudad-jardin/03-m.webp",
-   "w": 1600,
-   "h": 898
+   "w": 1920,
+   "h": 1072
   },
   {
    "src": "/img/mercado-ciudad-jardin/04.webp",
    "mini": "/img/mercado-ciudad-jardin/04-m.webp",
-   "w": 1600,
-   "h": 1200
+   "w": 1920,
+   "h": 1434
   }
  ]
 }

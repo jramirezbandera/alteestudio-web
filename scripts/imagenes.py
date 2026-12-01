@@ -10,6 +10,10 @@ Para añadir un proyecto: crea su carpeta de fotos, añade una entrada en
 PROYECTOS (aquí) y su ficha en src/data/proyectos.js, y vuelve a ejecutar.
 La primera foto de la lista "orden" es la portada. Las fotos que no estén en
 "orden" se añaden después por orden alfabético, salvo las de "excluir".
+
+Fotos mejoradas: si existe ../IMAGENES PROYECTOS MEJORADAS/<carpeta>/<mismo nombre>,
+se usa esa en vez del original (son las retocadas con IA en Higgsfield). Para
+volver al original de una foto, borra su copia de la carpeta MEJORADAS.
 """
 import json
 import os
@@ -18,6 +22,7 @@ from PIL import Image, ImageOps
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGEN = os.path.join(RAIZ, '..', 'IMAGENES PROYECTOS')
+MEJORADAS = os.path.join(RAIZ, '..', 'IMAGENES PROYECTOS MEJORADAS')
 EQUIPO = os.path.join(RAIZ, '..', 'fotos equipo')
 DESTINO = os.path.join(RAIZ, 'public', 'img')
 DATOS = os.path.join(RAIZ, 'src', 'data', 'imagenes.json')
@@ -118,14 +123,20 @@ def main():
         dest = os.path.join(DESTINO, slug)
         os.makedirs(dest, exist_ok=True)
         fotos = []
+        mejoradas = 0
         for i, f in enumerate(orden + resto, 1):
-            im = abrir(os.path.join(carpeta, f))
+            ruta = os.path.join(MEJORADAS, cfg['carpeta'], f)
+            if os.path.isfile(ruta):
+                mejoradas += 1
+            else:
+                ruta = os.path.join(carpeta, f)
+            im = abrir(ruta)
             n = f'{i:02d}'
             w, h = guardar(im, os.path.join(dest, n + '.webp'), GRANDE, 80)
             guardar(im, os.path.join(dest, n + '-m.webp'), MINI, 74)
             fotos.append({'src': f'/img/{slug}/{n}.webp', 'mini': f'/img/{slug}/{n}-m.webp', 'w': w, 'h': h})
         salida[slug] = fotos
-        print(f'{slug}: {len(fotos)} fotos')
+        print(f'{slug}: {len(fotos)} fotos ({mejoradas} mejoradas)')
 
     if os.path.isdir(EQUIPO):
         dest = os.path.join(DESTINO, 'equipo')
