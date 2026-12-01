@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import Label from '../../components/Label.astro';
+import { proyectos } from '../../data/proyectos.js';
+
+export function getStaticPaths() {
+  return proyectos.map((p, i) => ({
+    params: { slug: p.slug },
+    props: {
+      p,
+      ant: proyectos[(i - 1 + proyectos.length) % proyectos.length],
+      sig: proyectos[(i + 1) % proyectos.length],
+    },
+  }));
+}
+
+const { p, ant, sig } = Astro.props;
+const resto = p.fotos.slice(1);
+const ficha = [
+  ['Localización', p.lugar],
+  ['Año', p.anio],
+  ['Tipología', p.tipo],
+  ['Servicios', p.servicios.join(', ')],
+  ['Estado', p.estado],
+].filter(([, v]) => v);
+---
+<Base titulo={p.titulo} activo="Proyectos" descripcion={p.resumen} imagen={p.portada.src}>
+  <section class="wrap phead">
+    <p class="crumbs"><a href="/proyectos/">Proyectos</a> · {p.ref} · {p.tipo}</p>
+    <div class="phead__grid">
+      <h1 class="h-page">{p.titulo}</h1>
+      <p class="lead">{p.resumen}</p>
+    </div>
+  </section>
+
+  <figure class="fig detail__fig">
+    <img src={p.portada.src} width={p.portada.w} height={p.portada.h} alt={p.titulo} fetchpriority="high" />
+    <figcaption>Fig. 01 — {[p.lugar, p.anio].filter(Boolean).join(' · ')}</figcaption>
+  </figure>
+
+  <section class="sec" style="border-top:0">
+    <div class="wrap ficha">
+      <Label n="§ 01">Ficha técnica</Label>
+      <dl>
+        {ficha.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <div class="prose">
+        {p.texto.map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {resto.length > 0 && (
+    <section class="sec">
+      <div class="wrap">
+        <Label n="§ 02">Documentación gráfica</Label>
+        <div class="gal">
+          {resto.map((f, i) => (
+            <button type="button" class="fig rev" data-i={i + 1} aria-label={`Ampliar imagen ${i + 2} de ${p.fotos.length}`}>
+              <img src={f.mini} width={f.w} height={f.h} alt={`${p.titulo}, imagen ${i + 2}`} loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <nav class="wrap pager" aria-label="Otros proyectos">
+    <a class="mono" href={ant.url}>← {ant.ref} · {ant.titulo}</a>
+    <a class="pager__mid" href="/proyectos/">Archivo de proyectos</a>
+    <a class="mono pager__next" href={sig.url}>{sig.ref} · {sig.titulo} →</a>
+  </nav>
+
+  <dialog class="lb" aria-label="Galería">
+    <div class="lb__bar">
+      <span class="mono" data-count></span>
+      <button type="button" data-close>Cerrar ✕</button>
+    </div>
+    <div class="lb__stage">
+      <img alt="" />
+      <button type="button" class="lb__nav lb__nav--prev" aria-label="Anterior">←</button>
+      <button type="button" class="lb__nav lb__nav--next" aria-label="Siguiente">→</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="fotos" set:html={JSON.stringify(p.fotos.map((f) => f.src))} />
+
+  <script>
+    const fotos = JSON.parse(document.getElementById('fotos').textContent);
+    const lb = document.querySelector('.lb');
+    const img = lb.querySelector('img');
+    const count = lb.querySelector('[data-count]');
+    let i = 0;
+    const show = (n) => {
+      i = (n + fotos.length) % fotos.length;
+      img.src = fotos[i];
+      count.textContent = `Fig. ${String(i + 1).padStart(2, '0')} / ${String(fotos.length).padStart(2, '0')}`;
+    };
+    document.querySelectorAll('.gal button').forEach((b) =>
+      b.addEventListener('click', () => {
+        show(Number(b.dataset.i));
+        lb.showModal();
+      })
+    );
+    document.querySelector('.detail__fig')?.addEventListener('click', () => {
+      show(0);
+      lb.showModal();
+    });
+    lb.querySelector('[data-close]').addEventListener('click', () => lb.close());
+    lb.querySelector('.lb__nav--prev').addEventListener('click', () => show(i - 1));
+    lb.querySelector('.lb__nav--next').addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb || e.target.classList.contains('lb__stage')) lb.close();
+    });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  </script>
+  <style>
+    .detail__fig { cursor: zoom-in; }
+  </style>
+</Base>

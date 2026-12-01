@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import { servicios } from '../data/sitio.js';
+---
+<Base titulo="Servicios" activo="Servicios" descripcion="Arquitectura, cálculo de estructuras, informes periciales, gestión de inmuebles y topografía en Málaga. Cinco disciplinas en un mismo equipo.">
+  <section class="wrap phead">
+    <Label n="Servicios">Cinco disciplinas</Label>
+    <div class="phead__grid">
+      <h1 class="h-page">Cinco disciplinas,<br />un mismo <em class="moss">equipo</em>.</h1>
+      <p class="lead">El proyecto, el cálculo, la medición y la documentación salen del mismo estudio. Por eso podemos hacernos cargo de un inmueble de principio a fin, o entrar solo en la parte que falla.</p>
+    </div>
+  </section>
+
+  {servicios.map((s) => (
+    <section id={s.id} class:list={[{ 'sec--panel': Number(s.n) % 2 === 0 }]}>
+      <div class="wrap svc">
+        <Label n={s.n}>{s.corto}</Label>
+        <div class="rev">
+          <h2 class="h-2">{s.titulo}</h2>
+          <p class="lead">{s.desc}</p>
+          <p class="small">{s.texto}</p>
+        </div>
+        <ul class="ticks rev">
+          {s.puntos.map((x, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{x}</li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="sec">
+    <div class="wrap split">
+      <Label n="→">Siguiente paso</Label>
+      <div>
+        <h2 class="h-2">¿No sabe en cuál de las cinco encaja su caso? Es lo habitual.</h2>
+        <div class="btns" style="margin-top:28px">
+          <a class="btn" href="/contacto/">Solicitar consulta →</a>
+          <a class="btn btn--line" href="/proyectos/">Ver proyectos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

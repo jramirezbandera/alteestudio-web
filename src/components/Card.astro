@@ -1,0 +1,14 @@
+---
+import { meta } from '../data/proyectos.js';
+const { p, eager = false } = Astro.props;
+---
+<a class="card rev" href={p.url}>
+  <div class="fig card__img">
+    <img src={p.portada.mini} width={p.portada.w} height={p.portada.h} alt={p.titulo} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <div class="card__top">
+    <h3 class="h-3">{p.titulo}</h3>
+    <span class="card__ref">{p.ref}</span>
+  </div>
+  <p class="card__meta">{meta(p)}</p>
+</a>

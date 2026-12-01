@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Label from '../../components/Label.astro';
+import { estudio } from '../../data/sitio.js';
+import { proyectos, tipos, meta } from '../../data/proyectos.js';
+---
+<Base titulo="Proyectos" activo="Proyectos" descripcion="Archivo de proyectos de ALTE Estudio: obra nueva, reformas y ampliaciones, locales y equipamientos en Málaga y la Axarquía.">
+  <section class="wrap phead">
+    <Label n="Archivo">Proyectos {estudio.fundado} — {new Date().getFullYear()}</Label>
+    <div class="phead__grid">
+      <h1 class="h-page"><em>Proyectos.</em><br />Una manera de trabajar.</h1>
+      <div class="filters" role="group" aria-label="Filtrar por tipo">
+        <button type="button" data-f="" aria-pressed="true">Todos</button>
+        {tipos.map((t) => <button type="button" data-f={t} aria-pressed="false">{t}</button>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap rows">
+    <div class="rows__cols rows__head" aria-hidden="true">
+      <span>N.º</span><span>Ref.</span><span>Título</span><span>Localización</span><span>Tipo</span><span>Año</span><span></span>
+    </div>
+    {proyectos.map((p, i) => (
+      <a class="rows__cols row" href={p.url} data-tipo={p.tipo}>
+        <span class="row__n">{String(i + 1).padStart(2, '0')}</span>
+        <span class="row__ref">{p.ref}</span>
+        <span class="row__title">
+          <span class="fig row__thumb">
+            <img src={p.portada.mini} width={p.portada.w} height={p.portada.h} alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+          </span>
+          <span>
+            <span class="h-3" style="display:block">{p.titulo}</span>
+            <span class="row__sub" hidden>{meta(p)}</span>
+          </span>
+        </span>
+        <span class="row__place">{p.lugar}</span>
+        <span class="row__type">{p.tipo}</span>
+        <span class="row__year">{p.anio ?? p.estado}</span>
+        <span class="row__go" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </section>
+
+  <script>
+    const botones = document.querySelectorAll('.filters button');
+    const filas = document.querySelectorAll('.row');
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.f;
+        botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        filas.forEach((r) => (r.hidden = !!f && r.dataset.tipo !== f));
+      })
+    );
+  </script>
+</Base>

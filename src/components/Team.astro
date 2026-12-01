@@ -1,0 +1,19 @@
+---
+import { equipo, tel } from '../data/sitio.js';
+---
+<ul class="team">
+  {equipo.map((m, i) => (
+    <li class="rev">
+      <p class="team__n">0{i + 1} · {m.iniciales}</p>
+      <div class="fig team__img">
+        <img src={m.foto} width="500" height="650" alt={`Retrato de ${m.nombre}`} loading="lazy" decoding="async" />
+      </div>
+      <h3 class="h-3">{m.nombre}</h3>
+      <p class="team__role">{m.cargo}</p>
+      <div class="team__contact">
+        <a href={tel(m.telefono)}>{m.telefono}</a>
+        <a href={`mailto:${m.email}`}>{m.email}</a>
+      </div>
+    </li>
+  ))}
+</ul>

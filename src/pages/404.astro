@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+---
+<Base titulo="Página no encontrada" noindex>
+  <section class="wrap phead" style="min-height:52vh">
+    <Label n="Error 404">Página no encontrada</Label>
+    <div class="phead__grid">
+      <h1 class="h-page">Esta página <em class="moss">no consta</em> en el archivo.</h1>
+      <div>
+        <p class="lead">Puede que el enlace sea de la web anterior o que la dirección esté mal escrita.</p>
+        <div class="btns" style="margin-top:28px">
+          <a class="btn" href="/">Ir al inicio</a>
+          <a class="btn btn--line" href="/proyectos/">Ver proyectos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

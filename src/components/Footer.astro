@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import { estudio, servicios, tel } from '../data/sitio.js';
+---
+<footer class="foot" id="contacto">
+  <div class="wrap">
+    <Logo stacked />
+    <div class="foot__grid">
+      <div>
+        <p class="foot__cta">¿Tiene un inmueble que resolver?</p>
+        <p>Cuéntenos el caso. Le diremos con franqueza si encaja con nuestro perfil y cómo lo abordaríamos.</p>
+        <a class="btn btn--bone" href="/contacto/">Solicitar consulta →</a>
+      </div>
+      <div>
+        <h2>Estudio</h2>
+        <ul>
+          {estudio.direccion.map((l) => <li>{l}</li>)}
+          <li><a href={tel(estudio.telefono)}>{estudio.telefono}</a></li>
+          <li><a href={`mailto:${estudio.email}`}>{estudio.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Servicios</h2>
+        <ul>
+          {servicios.map((s) => <li><a href={`/servicios/#${s.id}`}>{s.corto}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Web</h2>
+        <ul>
+          <li><a href="/el-estudio/">El estudio</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href="/politica-privacidad/">Aviso legal y privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© ALTE Estudio {new Date().getFullYear()}</span>
+      <span>Colegiados COA Málaga · COAAT Málaga</span>
+      <span>Desde {estudio.fundado}</span>
+    </div>
+  </div>
+</footer>

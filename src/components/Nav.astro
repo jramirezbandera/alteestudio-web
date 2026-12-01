@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+import { estudio, menu } from '../data/sitio.js';
+const { activo } = Astro.props;
+---
+<header class="nav">
+  <div class="wrap nav__in">
+    <div class="nav__brand">
+      <Logo />
+      <span class="nav__est">EST·{estudio.fundado} · MÁLAGA</span>
+    </div>
+    <nav class="nav__menu" id="menu" aria-label="Principal">
+      {menu.map((m) => (
+        <a href={m.href} aria-current={activo === m.texto ? 'page' : undefined}>{m.texto}</a>
+      ))}
+    </nav>
+    <a class="nav__mail" href={`mailto:${estudio.email}`}>{estudio.email}</a>
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>

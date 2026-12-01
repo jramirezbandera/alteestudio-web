@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Team from '../components/Team.astro';
+import { estudio, claves } from '../data/sitio.js';
+import { proyectos } from '../data/proyectos.js';
+const img = proyectos.find((p) => p.slug === 'viviendas-benahavis').fotos[1];
+---
+<Base titulo="El estudio" activo="Estudio" descripcion="ALTE es un estudio de arquitectura y consultoría técnica de Málaga con más de treinta años de experiencia: arquitectura, estructuras, periciales, gestión de inmuebles y topografía.">
+  <section class="wrap phead">
+    <Label n={`Desde ${estudio.fundado}`}>El estudio</Label>
+    <div class="phead__grid">
+      <h1 class="h-page">Arquitectos, calculistas, peritos y <em class="moss">gestores técnicos</em>.</h1>
+      <p class="lead">Un perfil híbrido que resuelve patologías, legalizaciones, expedientes y obra existente con rigor pericial.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="fig hero__fig">
+      <img src={img.src} width={img.w} height={img.h} alt="12 viviendas en Benahavís" fetchpriority="high" />
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap split">
+      <Label n="§ 01">Trayectoria</Label>
+      <div class="prose">
+        <p>ALTE es un estudio de arquitectura con más de treinta años de experiencia, enfocado en el doble compromiso de dar respuesta técnica a un contexto concreto y transmitir el atractivo de la obra construida. El equipo integra profesionales de distintas disciplinas para desarrollar todo tipo de proyectos y documentación técnica.</p>
+        <p>El alcance de nuestro trabajo va desde la planificación hasta el detalle constructivo, con la gestión integral del proyecto durante todas o algunas de sus etapas según lo que necesite cada cliente. En este tiempo hemos abordado obra de nueva planta, rehabilitaciones, cambios de uso, reformas, ampliaciones, viviendas en bloque y edificios públicos.</p>
+        <p>Compaginamos la actividad de estudio con la consultoría técnica a otros profesionales de la construcción y con la redacción de informes periciales y actas de mediación, habiendo mediado en conflictos con cuantía litigiosa superior a un millón de euros.</p>
+        <p>Como especialistas en gestión de inmuebles, acompañamos al cliente desde la compra y las comprobaciones registrales hasta la inscripción de la construcción en el Registro de la Propiedad. El proceso no termina con la obra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--panel">
+    <div class="wrap split">
+      <Label n="§ 02">Para qué nos llaman</Label>
+      <div>
+        <h2 class="h-2">Inmuebles con un problema técnico, jurídico o documental.</h2>
+        <div class="claves">
+          {claves.map((c) => (
+            <div class="rev">
+              <h3>{c.t}</h3>
+              <p class="small">{c.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipo">
+    <div class="wrap">
+      <div class="split">
+        <Label n="§ 03">Equipo técnico</Label>
+        <h2 class="h-2">Tres técnicos. Más de treinta años de oficio compartido.</h2>
+      </div>
+      <Team />
+    </div>
+  </section>
+</Base>

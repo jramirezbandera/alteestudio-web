@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Card from '../components/Card.astro';
+import Team from '../components/Team.astro';
+import { estudio, claves, servicios, equipo } from '../data/sitio.js';
+import { proyectos } from '../data/proyectos.js';
+
+const hero = proyectos.find((p) => p.slug === 'vivienda-torre-del-mar');
+const sel = proyectos.slice(0, 4);
+---
+<Base>
+  <section class="wrap hero">
+    <div class="hero__grid">
+      <div>
+        <Label n={`Desde ${estudio.fundado}`}>Memoria del estudio</Label>
+        <h1 class="h-hero">Resolvemos<br /><em class="moss">inmuebles</em><br />complicados.</h1>
+      </div>
+      <div class="hero__side">
+        <p class="lead">{estudio.descripcion}</p>
+        <div class="btns">
+          <a class="btn" href="/contacto/">Solicitar consulta →</a>
+          <a class="btn btn--line" href="/proyectos/">Ver proyectos</a>
+        </div>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Localización</dt><dd>Málaga · 36°43′ N</dd></div>
+      <div><dt>Fundado</dt><dd>{estudio.fundado}</dd></div>
+      <div><dt>Equipo</dt><dd>{equipo.length} técnicos</dd></div>
+      <div><dt>Disciplinas</dt><dd>{servicios.length} especialidades</dd></div>
+    </dl>
+  </section>
+
+  <div class="wrap">
+    <a class="fig hero__fig" href={hero.url}>
+      <img src={hero.portada.src} width={hero.portada.w} height={hero.portada.h} alt={hero.titulo} fetchpriority="high" decoding="async" />
+      <span class="cap">Fig. 01 — {hero.titulo} · {hero.anio}</span>
+    </a>
+  </div>
+
+  <section class="sec" id="estudio">
+    <div class="wrap split">
+      <Label n="§ 01">Posicionamiento</Label>
+      <div>
+        <h2 class="h-claim rev">
+          No somos un estudio que <em class="moss">hace casas bonitas</em>. Somos el equipo al que se llama cuando un inmueble tiene un problema técnico, jurídico o documental que otros no quieren tocar.
+        </h2>
+        <div class="claves">
+          {claves.map((c) => (
+            <div class="rev">
+              <h3>{c.t}</h3>
+              <p class="small">{c.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--panel">
+    <div class="wrap">
+      <div class="split">
+        <Label n="§ 02">Índice de servicios</Label>
+        <h2 class="h-2">Cinco disciplinas, un mismo equipo.</h2>
+      </div>
+      <div class="idx">
+        {servicios.map((s) => (
+          <a href={`/servicios/#${s.id}`} class="rev">
+            <span class="idx__n">{s.n}</span>
+            <span class="idx__t">{s.titulo}</span>
+            <span class="small">{s.desc}</span>
+            <span class="idx__go" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <Label n="§ 03">Selección de proyectos</Label>
+          <h2 class="h-2">Obra reciente</h2>
+        </div>
+        <a class="link" href="/proyectos/">Ver archivo completo →</a>
+      </div>
+      <div class="cards">
+        {sel.map((p) => <Card p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipo">
+    <div class="wrap">
+      <div class="split">
+        <Label n="§ 04">Equipo técnico</Label>
+        <h2 class="h-2">Tres técnicos. Más de treinta años de oficio compartido.</h2>
+      </div>
+      <Team />
+    </div>
+  </section>
+</Base>

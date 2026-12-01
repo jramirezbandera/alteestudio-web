@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Team from '../components/Team.astro';
+import { estudio, tel, wa } from '../data/sitio.js';
+---
+<Base titulo="Contacto" activo="Contacto" descripcion="Contacte con ALTE Estudio en Málaga y Vélez-Málaga. Consulta inicial por correo, teléfono o WhatsApp.">
+  <section class="wrap phead">
+    <Label n="Contacto">{estudio.oficinas}</Label>
+    <div class="phead__grid">
+      <h1 class="h-page">¿Tiene un inmueble que <em class="moss">resolver</em>?</h1>
+      <p class="lead">Cuéntenos el caso por el medio que prefiera. Le diremos con franqueza si encaja con nuestro perfil y cómo lo abordaríamos.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--sec)">
+    <div class="contact">
+      <a href={`mailto:${estudio.email}?subject=Consulta%20desde%20la%20web`}>
+        <Label n="01">Correo</Label>
+        <p class="h-3">{estudio.email}</p>
+        <p class="small">Si puede, adjunte planos, fotos o la nota simple.</p>
+      </a>
+      <a href={tel(estudio.telefono)}>
+        <Label n="02">Teléfono</Label>
+        <p class="h-3">{estudio.telefono}</p>
+        <p class="small">De lunes a viernes, en horario de oficina.</p>
+      </a>
+      <a href={wa(estudio.telefono)} rel="noopener">
+        <Label n="03">WhatsApp</Label>
+        <p class="h-3">Escribir por WhatsApp</p>
+        <p class="small">Cómodo para enviar fotos desde el propio inmueble.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec sec--panel">
+    <div class="wrap split">
+      <Label n="§ 01">Oficinas</Label>
+      <div>
+        <h2 class="h-2">{estudio.direccion.join(' · ')}</h2>
+        <p class="small" style="margin:16px 0 24px;max-width:60ch">Contamos con oficinas en Málaga capital y en Vélez-Málaga. Trabajamos en toda la provincia y, para informes periciales y cálculo de estructuras, en el resto del país.</p>
+        <a class="btn btn--line" href={estudio.mapa} rel="noopener">Ver en el mapa ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="split">
+        <Label n="§ 02">Contacto directo</Label>
+        <h2 class="h-2">O hable directamente con el técnico.</h2>
+      </div>
+      <Team />
+    </div>
+  </section>
+</Base>
