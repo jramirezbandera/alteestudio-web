@@ -9,7 +9,7 @@ export const estudio = {
     'ALTE es un estudio de Málaga que proyecta y dirige obra nueva, reformas y rehabilitaciones, y que reúne en un mismo equipo el cálculo de estructuras, el peritaje y la gestión de inmuebles. Más de treinta años de oficio, del primer croquis a la escritura.',
   direccion: ['C/ Cuarteles 47, 1.º A', '29002 Málaga'],
   oficinas: 'Málaga y Vélez-Málaga',
-  telefono: '+34 629 805 087',
+  telefono: '+34 662 085 367',
   email: 'jramirez@alteestudio.com',
   mapa: 'https://www.google.com/maps/search/?api=1&query=Calle+Cuarteles+47+29002+M%C3%A1laga',
   titular: 'Javier Ramírez Bandera',

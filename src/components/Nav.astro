@@ -14,7 +14,6 @@ const { activo } = Astro.props;
         <a href={m.href} aria-current={activo === m.texto ? 'page' : undefined}>{m.texto}</a>
       ))}
     </nav>
-    <a class="nav__mail" href={`mailto:${estudio.email}`}>{estudio.email}</a>
     <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
     </button>

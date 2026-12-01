@@ -6,7 +6,20 @@ import Team from '../components/Team.astro';
 import { estudio, claves, servicios } from '../data/sitio.js';
 import { proyectos } from '../data/proyectos.js';
 
-const hero = proyectos.find((p) => p.slug === 'vivienda-torre-del-mar');
+// Pase de imágenes de la portada, en este orden. Los proyectos sin construir
+// llevan «En proyecto» en el pie para que no se tomen por obra terminada.
+const pase = [
+  'viviendas-mora-y-cabrera',
+  'vivienda-torre-del-mar',
+  'viviendas-benahavis',
+  'vivienda-puertosol',
+  'vivienda-baviera-golf',
+  'vivienda-velez-malaga',
+  'reforma-rincon-de-la-victoria',
+]
+  .map((s) => proyectos.find((p) => p.slug === s))
+  .filter((p) => p && p.portada);
+const dos = (n) => String(n).padStart(2, '0');
 const sel = proyectos.slice(0, 4);
 ---
 <Base>
@@ -33,10 +46,38 @@ const sel = proyectos.slice(0, 4);
   </section>
 
   <div class="wrap">
-    <a class="fig hero__fig" href={hero.url}>
-      <img src={hero.portada.src} width={hero.portada.w} height={hero.portada.h} alt={hero.titulo} fetchpriority="high" decoding="async" />
-      <span class="cap">Fig. 01 — {hero.titulo} · {hero.anio}</span>
-    </a>
+    <div class="fig hero__fig pase" data-pase aria-roledescription="carrusel" aria-label="Proyectos del estudio">
+      {pase.map((p, i) => (
+        <a
+          class={`pase__slide${i === 0 ? ' is-on' : ''}`}
+          href={p.url}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          tabindex={i === 0 ? undefined : -1}
+        >
+          <img
+            src={p.portada.src}
+            width={p.portada.w}
+            height={p.portada.h}
+            alt={p.titulo}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            decoding="async"
+          />
+          <span class="cap">Fig. {dos(i + 1)} — {p.titulo}{p.estado === 'En proyecto' ? ' · En proyecto' : p.anio ? ` · ${p.anio}` : ''}</span>
+        </a>
+      ))}
+      <div class="pase__nav">
+        <span class="pase__num" aria-hidden="true"><b data-pase-n>01</b> / {dos(pase.length)}</span>
+        {pase.map((p, i) => (
+          <button
+            type="button"
+            class={i === 0 ? 'is-on' : undefined}
+            aria-label={`Ver ${p.titulo}`}
+            aria-current={i === 0 ? 'true' : undefined}
+          ></button>
+        ))}
+      </div>
+    </div>
   </div>
 
   <section class="sec" id="estudio">
@@ -102,3 +143,58 @@ const sel = proyectos.slice(0, 4);
     </div>
   </section>
 </Base>
+
+<script>
+  // Pase de imágenes de la portada. El tiempo de cada foto lo marca la
+  // animación de la barra activa (CSS): al terminar, pasa a la siguiente.
+  // Se para con el ratón encima o con el foco dentro, y no avanza solo si el
+  // usuario ha pedido reducir el movimiento.
+  const pase = document.querySelector('[data-pase]');
+  if (pase) {
+    const slides = [...pase.querySelectorAll('.pase__slide')];
+    const dots = [...pase.querySelectorAll('.pase__nav button')];
+    const num = pase.querySelector('[data-pase-n]');
+    let actual = 0;
+
+    const ir = (n) => {
+      const sale = slides[actual];
+      sale.classList.remove('is-on');
+      sale.setAttribute('aria-hidden', 'true');
+      sale.tabIndex = -1;
+      dots[actual].classList.remove('is-on');
+      dots[actual].removeAttribute('aria-current');
+
+      actual = (n + slides.length) % slides.length;
+      const entra = slides[actual];
+      entra.classList.add('is-on');
+      entra.removeAttribute('aria-hidden');
+      entra.removeAttribute('tabindex');
+      dots[actual].classList.add('is-on');
+      dots[actual].setAttribute('aria-current', 'true');
+      if (num) num.textContent = String(actual + 1).padStart(2, '0');
+    };
+
+    dots.forEach((d, n) => {
+      d.addEventListener('click', () => ir(n));
+      d.addEventListener('animationend', () => {
+        if (n === actual) ir(actual + 1);
+      });
+    });
+
+    const pausa = (on) => pase.classList.toggle('is-paused', on);
+    pase.addEventListener('mouseenter', () => pausa(true));
+    pase.addEventListener('mouseleave', () => pausa(false));
+    pase.addEventListener('focusin', () => pausa(true));
+    pase.addEventListener('focusout', () => pausa(false));
+
+    // Deslizar con el dedo en móvil.
+    let x0 = null;
+    pase.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    pase.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+</script>

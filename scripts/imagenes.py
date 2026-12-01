@@ -53,7 +53,7 @@ PROYECTOS = {
     },
     'apartamentos-turisticos-c36': {
         'carpeta': 'Apartamentos turisticos C36',
-        'orden': ['Captura de pantalla 2026-09-03 101203.png', 'IMG-20241202-WA0004.jpg', 'c36-estudio.jpg', 'c36-dormitorio.jpg', 'c36-patio.jpg', 'Captura de pantalla 2026-09-03 101125.png', 'Captura de pantalla 2026-09-03 101051.png'],
+        'orden': ['IMG-20241202-WA0004.jpg', 'Captura de pantalla 2026-09-03 101203.png','c36-estudio.jpg', 'c36-dormitorio.jpg', 'c36-patio.jpg', 'Captura de pantalla 2026-09-03 101125.png', 'Captura de pantalla 2026-09-03 101051.png'],
         'excluir': ['Captura de pantalla 2026-09-03 101244.png'],
     },
     'vivienda-velez-malaga': {
