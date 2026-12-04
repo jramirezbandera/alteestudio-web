@@ -10,7 +10,7 @@ export const estudio = {
   direccion: ['C/ Cuarteles 47, 1.º A', '29002 Málaga'],
   oficinas: 'Málaga y Vélez-Málaga',
   telefono: '+34 662 085 367',
-  email: 'jramirez@alteestudio.com',
+  email: 'ramirezbandera@coamalaga.es',
   mapa: 'https://www.google.com/maps/search/?api=1&query=Calle+Cuarteles+47+29002+M%C3%A1laga',
   titular: 'Javier Ramírez Bandera',
   nif: '44654007J',
